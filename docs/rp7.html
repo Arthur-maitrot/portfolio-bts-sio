@@ -1,0 +1,19 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio d'Arthur Maitrot : BTS SIO SISR, administration systèmes et réseaux, supervision et support informatique."><title>Publication HTTPS par NAT · Arthur Maitrot</title><link rel="stylesheet" href="assets/theme.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header><div class="wrap"><a class="brand" href="index.html">Arthur Maitrot</a><nav aria-label="Navigation principale"><a href="index.html#competences">Compétences</a><a href="index.html#infrastructure">Infrastructure</a><a href="index.html#projets">Projets</a><a href="https://github.com/Arthur-maitrot">GitHub ↗</a></nav></div></header><main class="wrap" id="contenu"><article class="article"><p><a href="index.html#projets">← Tous les projets</a></p><p class="eyebrow">pfSense · NAT · HTTPS</p><h1 id="rp7-publication-https-par-nat">RP7 — Publication HTTPS par
+NAT</h1>
+<p><strong>Environnement :</strong> pfSense · NAT · HTTPS</p>
+<h2 id="objectif">Objectif</h2>
+<p>Préparer l’accès à un site HTTPS depuis le côté WAN de la
+maquette.</p>
+<h2 id="réalisation">Réalisation</h2>
+<p>Redirection de port TCP 443 sur pfSense vers le serveur Apache
+interne et règle WAN associée. Journalisation du flux afin de préparer
+le contrôle des accès. Les autres services doivent rester fermés.</p>
+<h2 id="tests-et-résultats">Tests et résultats</h2>
+<p>La configuration NAT et la règle WAN sont visibles. Le test de
+connexion depuis un autre poste WAN et la vérification des refus sur
+SSH/MariaDB restent à confirmer par une preuve ; la publication n’est
+pas considérée validée de bout en bout.</p>
+<h2 id="compétences-mobilisées">Compétences mobilisées</h2>
+<p>Comprendre la traduction de destination, limiter les services exposés
+et distinguer la configuration d’un test réussi.</p>
+<div class="article-footer"><a href="index.html#projets">Retour aux projets</a><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/tree/main/RP7-Publication-NAT">Fiche GitHub ↗</a></div></article></main><footer><div class="wrap">Arthur Maitrot · BTS SIO SISR · IPSSI · Réalisations de formation</div></footer></body></html>

@@ -1,0 +1,9 @@
+*.docx
+*.pdf
+*.xml
+*.pcap
+*.key
+*.pem
+*.cfg
+*.zip
+.env

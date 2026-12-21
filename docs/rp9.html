@@ -1,0 +1,58 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio d'Arthur Maitrot : BTS SIO SISR, administration systèmes et réseaux, supervision et support informatique."><title>Haute disponibilité pfSense · Arthur Maitrot</title><link rel="stylesheet" href="assets/theme.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header><div class="wrap"><a class="brand" href="index.html">Arthur Maitrot</a><nav aria-label="Navigation principale"><a href="index.html#competences">Compétences</a><a href="index.html#infrastructure">Infrastructure</a><a href="index.html#projets">Projets</a><a href="https://github.com/Arthur-maitrot">GitHub ↗</a></nav></div></header><main class="wrap" id="contenu"><article class="article"><p><a href="index.html#projets">← Tous les projets</a></p><p class="eyebrow">CARP · pfsync · XMLRPC</p><h1 id="rp9-haute-disponibilité-des-pare-feu-pfsense">RP9 — Haute
+disponibilité des pare-feu pfSense</h1>
+<h2 id="objectif">Objectif</h2>
+<p>Garantir la continuité des communications de la maquette lors d’une
+indisponibilité du pare-feu principal. Le test porte sur deux instances
+virtuelles de pfSense.</p>
+<h2 id="architecture-et-réalisation">Architecture et réalisation</h2>
+<ul>
+<li>Deux pare-feu, pare-feu principal et pare-feu secondaire, reliés au
+LAN, à la zone SERVEURS et à un réseau dédié SYNC.</li>
+<li>Adresses propres à chaque nœud et passerelles virtuelles CARP pour
+les deux zones.</li>
+<li>Synchronisation des états par pfsync et des règles par XMLRPC de
+pare-feu principal vers pare-feu secondaire.</li>
+<li>Contrôle MASTER/BACKUP, puis test de bascule depuis Windows 11.</li>
+</ul>
+<p><a href="index.html#infrastructure">Consulter le schéma général de l’infrastructure →</a></p>
+<h2 id="validation">Validation</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vérification</th>
+<th>Résultat consigné</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CARP avant panne</td>
+<td>pare-feu principal MASTER, pare-feu secondaire BACKUP</td>
+</tr>
+<tr class="even">
+<td>Synchronisation des règles</td>
+<td>Règles présentes sur pare-feu secondaire après synchronisation</td>
+</tr>
+<tr class="odd">
+<td>Bascule</td>
+<td>pare-feu secondaire devient MASTER</td>
+</tr>
+<tr class="even">
+<td>Ping Internet pendant le test</td>
+<td>63 envoyés, 62 reçus, 1 perdu (environ 1,6 %)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analyse">Analyse</h2>
+<p>CARP fournit une adresse virtuelle partagée et permet de transférer
+son rôle entre les deux équipements. pfsync réplique les états des
+connexions et XMLRPC simplifie la cohérence des règles. Le test démontre
+une reprise avec une perte brève ; il ne constitue pas un engagement de
+disponibilité en production.</p>
+<h2 id="compétences-mobilisées">Compétences mobilisées</h2>
+<p>Concevoir un réseau redondant, configurer la synchronisation, mesurer
+une interruption et documenter un test de reprise.</p>
+<div class="article-footer"><a href="index.html#projets">Retour aux projets</a><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/tree/main/RP9-Haute-Disponibilite-CARP">Fiche GitHub ↗</a></div></article></main><footer><div class="wrap">Arthur Maitrot · BTS SIO SISR · IPSSI · Réalisations de formation</div></footer></body></html>
