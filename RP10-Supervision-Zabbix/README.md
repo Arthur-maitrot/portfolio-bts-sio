@@ -1,5 +1,7 @@
 [← Tous les projets](../README.md)
 
+[Voir cette réalisation sur le portfolio en ligne](https://arthur-maitrot.github.io/portfolio-bts-sio/rp10.html)
+
 # RP10 — Supervision avec Zabbix
 
 ## Objectif
@@ -36,6 +38,34 @@ Centraliser la surveillance des serveurs Windows/Linux et des pare-feu, puis vé
 
 
 
+
+## Preuves de réalisation
+
+Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.
+
+### Arrêt et redémarrage horodatés
+
+Dans le terminal Debian, j’ai relevé l’heure avec date juste avant chaque manipulation et contrôlé Apache avec systemctl is-active.
+
+![Arrêt et redémarrage horodatés](../docs/assets/preuves/rp10/apache-chronologie.webp)
+
+*À 10:28:58, Apache est arrêté (inactive). À 10:30:29, il est relancé (active). Ces deux heures constituent les références du chronométrage.*
+
+### Détection automatique de l’incident
+
+Pendant l’arrêt du service, j’ai consulté la liste des problèmes Zabbix.
+
+![Détection automatique de l’incident](../docs/assets/preuves/rp10/alerte.webp)
+
+*À 10:29:31, « Site web Debian injoignable » apparaît en High / PROBLEM, soit 33 secondes après l’arrêt.*
+
+### Retour automatique à la normale
+
+Après le redémarrage, j’ai vérifié que Zabbix clôturait l’alerte sans intervention manuelle.
+
+![Retour automatique à la normale](../docs/assets/preuves/rp10/resolution.webp)
+
+*La ligne passe à RESOLVED à 10:31:01 ; la durée affichée est 1m 30s. La résolution est constatée 32 secondes après la relance.*
 
 ## Analyse
 

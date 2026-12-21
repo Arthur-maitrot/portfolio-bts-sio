@@ -4,6 +4,8 @@
 
 Je recherche un stage en administration systèmes et réseaux, avec du support informatique, du **26 avril au 26 juin 2027**. Ce dépôt présente les 11 réalisations individuelles de mon parcours, leur contexte, leur configuration, leurs tests et les connaissances acquises.
 
+[**Consulter le portfolio en ligne**](https://arthur-maitrot.github.io/portfolio-bts-sio/)
+
 ## Parcours des laboratoires
 
 | RP | Projet | Résultat ou preuve |
@@ -37,15 +39,17 @@ flowchart TD
     S --> G["GLPI"]
 ```
 
-Le réseau évolue progressivement du RP1 au RP11. Les adresses de laboratoire et les résultats des tests sont documentés dans chaque fiche. Le diagramme synthétise l'architecture finale et les rôles des services.
+Le réseau évolue progressivement du RP1 au RP11. Les rôles des services et les résultats des tests sont documentés dans chaque fiche. Le diagramme synthétise l'architecture finale et les rôles des services.
 
 ## Accéder au portfolio
 
-Le site statique se trouve dans [docs/](docs/). Il comprend une présentation des compétences, une vue de l'infrastructure et des fiches de réalisation détaillées. 
+**[Ouvrir le portfolio en ligne](https://arthur-maitrot.github.io/portfolio-bts-sio/)** : présentation des compétences, infrastructure interactive et 11 fiches avec preuves de réalisation.
+
+Le dossier `docs/` contient uniquement les fichiers sources utilisés par GitHub Pages. Pour consulter le site rendu, utiliser le lien ci-dessus plutôt que d’ouvrir les fichiers HTML dans GitHub. 
 
 ## Méthode et confidentialité
 
-Les résultats sont issus des comptes rendus de TP. Les captures originales et les informations de configuration restent privées. Les limites de validation sont indiquées en contexte. Voir [la politique de sélection des preuves](docs/confidentialite.md).
+Les résultats sont issus des comptes rendus de TP. Les fiches proposent une sélection de captures originales recadrées ; les données sensibles sont masquées. Les documents complets et les informations de configuration restent privés. Les limites de validation sont indiquées en contexte. Voir [la politique de sélection des preuves](docs/confidentialite.md).
 
 ## Formation
 

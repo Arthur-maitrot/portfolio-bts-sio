@@ -1,5 +1,7 @@
 [← Tous les projets](../README.md)
 
+[Voir cette réalisation sur le portfolio en ligne](https://arthur-maitrot.github.io/portfolio-bts-sio/rp11.html)
+
 # RP11 — Gestion de parc et assistance avec GLPI
 
 ## Objectif
@@ -38,6 +40,26 @@ Les trois tickets sont liés au poste Windows 11 et ont été pris en charge dep
 
 Le cycle testé comprend la création, l'attribution, le passage en cours, la saisie d'une solution, la résolution et la clôture. Les interventions sont des simulations de formation.
 
+
+## Preuves de réalisation
+
+Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.
+
+### Inventaire des six machines
+
+Après déploiement des agents GLPI sous Windows et Linux, j’ai contrôlé la liste des ordinateurs.
+
+![Inventaire des six machines](../docs/assets/preuves/rp11/inventaire.webp)
+
+*Les six lignes de la colonne système d’exploitation montrent Windows Server, Windows 11, Ubuntu et trois Debian. Les noms et identifiants de machines ne sont pas publiés.*
+
+### Vérification de la clôture des tickets
+
+Après traitement des trois incidents simulés depuis le compte technicien, j’ai vérifié leur statut dans le tableau de suivi.
+
+![Vérification de la clôture des tickets](../docs/assets/preuves/rp11/tickets-clos.webp)
+
+*Les trois tickets (site lent, mot de passe oublié, imprimante) apparaissent Clos. Les dates et priorités montrent la traçabilité du suivi dans GLPI.*
 
 ## Retour d'expérience
 

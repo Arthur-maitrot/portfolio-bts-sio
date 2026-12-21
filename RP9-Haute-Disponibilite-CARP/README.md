@@ -1,5 +1,7 @@
 [← Tous les projets](../README.md)
 
+[Voir cette réalisation sur le portfolio en ligne](https://arthur-maitrot.github.io/portfolio-bts-sio/rp9.html)
+
 # RP9 — Haute disponibilité des pare-feu pfSense
 
 ## Objectif
@@ -35,6 +37,34 @@ flowchart TD
 
 
 
+
+## Preuves de réalisation
+
+Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.
+
+### Pare-feu principal en fonctionnement normal
+
+J’ai contrôlé les états CARP du premier pfSense.
+
+![Pare-feu principal en fonctionnement normal](../docs/assets/preuves/rp9/carp-master.webp)
+
+*Les deux passerelles virtuelles apparaissent en MASTER.*
+
+### Pare-feu secondaire en veille
+
+J’ai effectué le même contrôle sur le second pfSense.
+
+![Pare-feu secondaire en veille](../docs/assets/preuves/rp9/carp-backup.webp)
+
+*Les deux passerelles sont en BACKUP : les rôles sont correctement différenciés.*
+
+### Mesure de continuité lors de la bascule
+
+Pendant la simulation de panne du pare-feu principal, j’ai laissé un ping s’exécuter.
+
+![Mesure de continuité lors de la bascule](../docs/assets/preuves/rp9/bascule-ping.webp)
+
+*Le bilan montre 62 réponses sur 63 paquets envoyés, soit un seul paquet perdu. Cela mesure la continuité observée pour ce scénario.*
 
 ## Analyse
 
