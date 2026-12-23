@@ -1,98 +1,23 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio d'Arthur Maitrot : BTS SIO SISR, administration systèmes et réseaux, supervision et support informatique."><title>Gestion de parc et assistance · Arthur Maitrot</title><link rel="stylesheet" href="assets/theme.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header><div class="wrap"><a class="brand" href="index.html">Arthur Maitrot</a><nav aria-label="Navigation principale"><a href="index.html#competences">Compétences</a><a href="index.html#infrastructure">Infrastructure</a><a href="index.html#projets">Projets</a><a href="https://github.com/Arthur-maitrot">GitHub ↗</a></nav></div></header><main class="wrap" id="contenu"><article class="article"><p><a href="index.html#projets">← Tous les projets</a></p><p class="eyebrow">GLPI · GLPI Agent · Windows · Linux</p><h1 id="rp11-gestion-de-parc-et-assistance-avec-glpi">RP11 — Gestion de
-parc et assistance avec GLPI</h1>
-<h2 id="objectif">Objectif</h2>
-<p>Centraliser les équipements Windows et Linux et organiser le
-traitement des demandes de support, en distinguant le rôle du demandeur
-et celui du technicien.</p>
-<h2 id="réalisation">Réalisation</h2>
-<ol type="1">
-<li>Inventaire manuel des postes et serveurs, puis installation de GLPI
-sur une VM Debian dédiée.</li>
-<li>Activation de l’inventaire natif et déploiement de GLPI Agent sur
-six machines. Vérification du service et forçage d’un inventaire lorsque
-nécessaire.</li>
-<li>Autorisation HTTP ciblée vers GLPI depuis le LAN et règle de blocage
-des autres flux vers ce serveur.</li>
-<li>Comparaison des données remontées avec le relevé manuel. Export CSV
-de l’inventaire.</li>
-<li>Création de comptes de test Self-Service et Technician, association
-du poste Windows 11 au demandeur.</li>
-</ol>
-<h2 id="résultats">Résultats</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Équipement inventorié</th>
-<th>Rôle</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Windows 11 Pro</td>
-<td>Poste client</td>
-</tr>
-<tr class="even">
-<td>Ubuntu</td>
-<td>Poste client</td>
-</tr>
-<tr class="odd">
-<td>Windows Server</td>
-<td>Contrôleur de domaine</td>
-</tr>
-<tr class="even">
-<td>Debian Web</td>
-<td>Serveur applicatif</td>
-</tr>
-<tr class="odd">
-<td>le serveur de supervision</td>
-<td>Supervision Zabbix</td>
-</tr>
-<tr class="even">
-<td>Serveur GLPI</td>
-<td>Gestion de parc</td>
-</tr>
-</tbody>
-</table>
-<h2 id="traitement-des-demandes-simulées">Traitement des demandes
-simulées</h2>
-<p>Les trois tickets sont liés au poste Windows 11 et ont été pris en
-charge depuis le compte technicien.</p>
-<table>
-<thead>
-<tr class="header">
-<th>Demande</th>
-<th>Priorité</th>
-<th>État final</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Imprimante indisponible</td>
-<td>Moyenne</td>
-<td>Clos</td>
-</tr>
-<tr class="even">
-<td>Mot de passe oublié</td>
-<td>Haute</td>
-<td>Clos</td>
-</tr>
-<tr class="odd">
-<td>Site interne lent</td>
-<td>Moyenne</td>
-<td>Clos</td>
-</tr>
-</tbody>
-</table>
-<p>Le cycle testé comprend la création, l’attribution, le passage en
-cours, la saisie d’une solution, la résolution et la clôture. Les
-interventions sont des simulations de formation.</p>
-<section class="preuves" aria-labelledby="preuves"><h2 id="preuves">Preuves de réalisation</h2><p>Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.</p><figure class="proof"><h3>Inventaire des six machines</h3><p>Après déploiement des agents GLPI sous Windows et Linux, j’ai contrôlé la liste des ordinateurs.</p><a href="assets/preuves/rp11/inventaire.webp" target="_blank" rel="noopener" aria-label="Inventaire des six machines : agrandir la capture"><img src="assets/preuves/rp11/inventaire.webp" alt="Inventaire des six machines" loading="lazy"></a><figcaption>Les six lignes de la colonne système d’exploitation montrent Windows Server, Windows 11, Ubuntu et trois Debian. Les noms et identifiants de machines ne sont pas publiés.</figcaption></figure><figure class="proof"><h3>Vérification de la clôture des tickets</h3><p>Après traitement des trois incidents simulés depuis le compte technicien, j’ai vérifié leur statut dans le tableau de suivi.</p><a href="assets/preuves/rp11/tickets-clos.webp" target="_blank" rel="noopener" aria-label="Vérification de la clôture des tickets : agrandir la capture"><img src="assets/preuves/rp11/tickets-clos.webp" alt="Vérification de la clôture des tickets" loading="lazy"></a><figcaption>Les trois tickets (site lent, mot de passe oublié, imprimante) apparaissent Clos. Les dates et priorités montrent la traçabilité du suivi dans GLPI.</figcaption></figure></section><h2 id="retour-dexpérience">Retour d’expérience</h2>
-<p>Une difficulté de téléchargement de l’agent a été contournée en
-utilisant un dossier partagé VirtualBox. La collecte automatique
-complète le relevé manuel : certaines informations, telles que la
-mémoire affichée comme utilisable par Linux, nécessitent encore une
-vérification directe.</p>
-<h2 id="compétences-mobilisées">Compétences mobilisées</h2>
-<p>Inventorier un parc, déployer un agent, gérer les profils, tracer une
-intervention et documenter les incidents.</p>
-<div class="article-footer"><a href="index.html#projets">Retour aux projets</a><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/tree/main/RP11-Gestion-Parc-GLPI">Fiche GitHub ↗</a></div></article></main><footer><div class="wrap">Arthur Maitrot · BTS SIO SISR · IPSSI · Réalisations de formation</div></footer></body></html>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio d’Arthur Maitrot, étudiant en BTS SIO SISR. Travaux pratiques en systèmes, réseaux, supervision et support."><title>RP11 — Gestion de parc et assistance avec GLPI · Arthur Maitrot</title><link rel="stylesheet" href="assets/theme.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a>
+<header><div class="wrap header-inner"><a class="brand" href="index.html">Arthur Maitrot</a><nav aria-label="Navigation principale"><a href="index.html#competences">Compétences</a><a href="index.html#infrastructure">Infrastructure</a><a href="index.html#projets">Réalisations</a><a href="https://github.com/Arthur-maitrot">GitHub ↗</a></nav></div></header>
+<main class="wrap article-wrap" id="contenu"><article class="article"><a class="back" href="index.html#projets">← Toutes mes réalisations</a><p class="rp-label">RP 11</p><h1>Gestion de parc et assistance avec GLPI</h1><p class="intro">Inventorier le parc de la maquette et traiter les demandes de support de la création à la clôture.</p><p class="tech">GLPI, GLPI Agent, Windows, Linux</p><p class="origin">Les captures ci-dessous viennent de mes propres manipulations en TP.</p>
+<section class="article-section" id="etape-1"><h2>Déployer les agents et inventorier le parc</h2>
+<p>J’ai commencé par un inventaire manuel des postes et serveurs, puis installé GLPI sur une VM Debian dédiée. J’ai configuré GLPI Agent sur six machines Windows et Linux et vérifié la remontée des inventaires. Sur pfSense, j’ai limité l’accès au service HTTP nécessaire depuis le LAN.</p>
+<figure><a href="assets/preuves/rp11/inventaire.webp" target="_blank" rel="noopener" aria-label="Agrandir : Inventaire de six machines dans GLPI"><img src="assets/preuves/rp11/inventaire.webp" alt="Inventaire de six machines dans GLPI" loading="lazy" decoding="async"></a><figcaption>Les six systèmes sont recensés : Windows Server, Windows 11, Ubuntu et trois serveurs Debian. Les identifiants sont masqués. <a class="enlarge" href="assets/preuves/rp11/inventaire.webp" target="_blank" rel="noopener">Agrandir ↗</a></figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Machine</th><th scope="col">Rôle</th></tr></thead><tbody><tr><td>Windows 11 Pro</td><td>Poste client</td></tr><tr><td>Ubuntu</td><td>Poste client</td></tr><tr><td>Windows Server</td><td>Contrôleur de domaine</td></tr><tr><td>Debian Web</td><td>Application web</td></tr><tr><td>Debian Supervision</td><td>Zabbix</td></tr><tr><td>Debian GLPI</td><td>Gestion de parc</td></tr></tbody></table></div>
+</section>
+<section class="article-section" id="etape-2"><h2>Comparer les données</h2>
+<p>J’ai comparé l’inventaire GLPI avec mon tableau manuel : système, processeur, mémoire et disque. J’ai aussi exporté la liste au format CSV.</p>
+<p>Les données remontées sont utiles pour gagner du temps, mais je vérifie les écarts directement sur les machines, par exemple la mémoire utilisable sous Linux.</p>
+</section>
+<section class="article-section" id="etape-3"><h2>Traiter les tickets</h2>
+<p>J’ai créé des comptes de test Self-Service et Technician et associé le poste Windows 11 au demandeur. Depuis le compte technicien, j’ai pris en charge trois incidents simulés : attribution, passage en cours, solution, résolution puis clôture.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Demande</th><th scope="col">Priorité</th><th scope="col">État final</th></tr></thead><tbody><tr><td>Imprimante indisponible</td><td>Moyenne</td><td>Clos</td></tr><tr><td>Mot de passe oublié</td><td>Haute</td><td>Clos</td></tr><tr><td>Site interne lent</td><td>Moyenne</td><td>Clos</td></tr></tbody></table></div>
+<figure><a href="assets/preuves/rp11/tickets-clos.webp" target="_blank" rel="noopener" aria-label="Agrandir : Liste des trois tickets clôturés dans GLPI"><img src="assets/preuves/rp11/tickets-clos.webp" alt="Liste des trois tickets clôturés dans GLPI" loading="lazy" decoding="async"></a><figcaption>Les trois demandes simulées portent le statut Clos. Les priorités et les dates retracent leur traitement. <a class="enlarge" href="assets/preuves/rp11/tickets-clos.webp" target="_blank" rel="noopener">Agrandir ↗</a></figcaption></figure>
+</section>
+<section class="article-section" id="etape-4"><h2>Ce que j’en retiens</h2>
+<p>Ce RP m’a appris à relier le support à l’inventaire du matériel, à différencier les droits d’un utilisateur et d’un technicien et à garder une trace des interventions. J’ai également utilisé un dossier partagé VirtualBox pour récupérer les exports malgré l’absence d’accès Internet dans la VM.</p>
+</section>
+<div class="article-footer"><a href="index.html#projets">← Retour aux réalisations</a><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/tree/main/RP11-Gestion-Parc-GLPI">Fiche sur GitHub ↗</a></div></article></main><footer><div class="wrap footer-inner"><span>Arthur Maitrot · BTS SIO SISR à l’IPSSI</span><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/blob/main/docs/confidentialite.md">Confidentialité des captures</a></div></footer></body></html>

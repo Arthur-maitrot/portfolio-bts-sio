@@ -1,35 +1,25 @@
-[← Tous les projets](../README.md)
-
-[Voir cette réalisation sur le portfolio en ligne](https://arthur-maitrot.github.io/portfolio-bts-sio/rp2.html)
+[← Tous les projets](../README.md) · [Voir la fiche sur le site](https://arthur-maitrot.github.io/portfolio-bts-sio/rp2.html)
 
 # RP2 — Virtualisation de deux serveurs
 
-**Environnement :** VirtualBox · Windows Server 2025 · Debian 13
+Préparer les serveurs qui serviront aux prochains travaux pratiques.
 
-## Objectif
+**Environnement :** VirtualBox, Windows Server 2025, Debian 13
 
-Disposer de deux serveurs virtuels réutilisables dans les projets suivants.
+Toutes les captures ci-dessous proviennent de mes propres manipulations en TP. Certaines informations sensibles sont masquées.
 
-## Réalisation
+## Ressources et installation
 
-Dimensionnement des ressources, création des VM Debian et Windows Server, préparation des disques et montage des ISO. Configuration réseau en NAT individuel et instantané de référence Windows.
+J’ai créé deux VM serveur en adaptant les ressources à leur rôle et à celles de mon ordinateur. J’ai préparé les disques virtuels, monté les ISO et installé Debian et Windows Server.
 
-## Tests et résultats
+## Réseau et état de référence
 
-Windows Server répond aux tests réseau. Le serveur Debian installé est réutilisé dans les travaux suivants. L'instantané Windows est documenté.
+J’ai configuré les interfaces en NAT individuel et vérifié la connectivité de Windows Server. Une fois la machine prête, j’ai créé un instantané afin de pouvoir revenir à un état connu.
 
-## Preuves de réalisation
+![Instantané Windows Server dans VirtualBox](../docs/assets/preuves/rp2/instantane.webp)
 
-Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.
+*Le snapshot « Windows server Ready » est mon point de départ pour les prochains RP.*
 
-### Instantané du serveur Windows
+## Ce que j’en retiens
 
-Une fois le serveur configuré, j’ai créé un point de restauration dans VirtualBox.
-
-![Instantané du serveur Windows](../docs/assets/preuves/rp2/instantane.webp)
-
-*Le snapshot « Windows server Ready » apparaît dans l’historique : il matérialise un état de référence réutilisable.*
-
-## Compétences mobilisées
-
-Dimensionner une VM, installer un système serveur, vérifier le réseau et préparer une restauration par instantané.
+Le dimensionnement et les instantanés sont utiles pour travailler sur une infrastructure sans devoir réinstaller un serveur à chaque erreur. Ces deux serveurs sont réutilisés dans la suite du parcours.

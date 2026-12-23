@@ -1,43 +1,31 @@
-[← Tous les projets](../README.md)
-
-[Voir cette réalisation sur le portfolio en ligne](https://arthur-maitrot.github.io/portfolio-bts-sio/rp6.html)
+[← Tous les projets](../README.md) · [Voir la fiche sur le site](https://arthur-maitrot.github.io/portfolio-bts-sio/rp6.html)
 
 # RP6 — Services web et HTTPS
 
-**Environnement :** Apache · PHP · MariaDB · TLS
+Déployer un site dynamique avec une base de données locale et préparer son accès HTTPS.
 
-## Objectif
+**Environnement :** Apache, PHP, MariaDB, TLS
 
-Mettre en place un service web dynamique et une connexion chiffrée.
+Toutes les captures ci-dessous proviennent de mes propres manipulations en TP. Certaines informations sensibles sont masquées.
 
-## Réalisation
+## Créer un inventaire dynamique
 
-Installation d'Apache, PHP et MariaDB sur Debian. Création d'une table d'inventaire, d'un compte applicatif limité à la lecture et d'une page dynamique. Limitation de l'écoute de MariaDB à la boucle locale. Création d'une CA de laboratoire et redirection HTTP vers HTTPS.
+Sur Debian, j’ai installé Apache, PHP et MariaDB. J’ai créé une table d’équipements, puis ajouté trois lignes de test. L’application utilise un compte SQL aux droits limités.
 
-## Tests et résultats
+J’ai ensuite développé une page PHP qui lit cette table et l’affiche dans le navigateur.
 
-Trois lignes d'inventaire s'affichent en local ; l'écoute MariaDB est limitée à la machine. Le client obtient une redirection HTTP 301 vers HTTPS. Le chargement HTTPS par nom est illustré au RP8.
+![Tableau d’inventaire généré par PHP](../docs/assets/preuves/rp6/inventaire-web.webp)
 
-## Preuves de réalisation
+*Les mêmes trois équipements sont visibles dans la page : PHP accède à la base de données.*
 
-Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.
+## Limiter l’accès à la base
 
-### Consultation de l’inventaire dynamique
+MariaDB n’a pas besoin d’être accessible depuis les postes clients. J’ai vérifié qu’il écoute sur la boucle locale.
 
-Après la mise en place d’Apache, PHP et MariaDB, j’ai affiché la page d’inventaire créée pour le TP.
+## Passer de HTTP à HTTPS
 
-![Consultation de l’inventaire dynamique](../docs/assets/preuves/rp6/inventaire-web.webp)
+J’ai créé une autorité de certification de laboratoire, configuré Apache et mis en place une redirection de HTTP vers HTTPS. Depuis Windows, j’ai interrogé les en-têtes HTTP avec curl.exe -I.
 
-*Le tableau contient trois enregistrements de matériel : la page générée est bien accessible.*
+![Réponse HTTP 301 et en-tête Location HTTPS](../docs/assets/preuves/rp6/redirection-301.webp)
 
-### Vérification de la redirection HTTPS
-
-Depuis Windows, j’ai interrogé les en-têtes HTTP avec curl.exe -I.
-
-![Vérification de la redirection HTTPS](../docs/assets/preuves/rp6/redirection-301.webp)
-
-*Le code 301 Moved Permanently et l’en-tête Location en HTTPS confirment la redirection. L’adresse est masquée ; ce test ne suffit pas à valider la confiance du certificat.*
-
-## Compétences mobilisées
-
-Déployer des services web, limiter les privilèges SQL et comprendre les certificats et les redirections.
+*Le navigateur est redirigé vers HTTPS. Ce test valide la redirection, pas la confiance du certificat ; l’accès HTTPS par nom est repris dans le RP8.*

@@ -1,18 +1,18 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio d'Arthur Maitrot : BTS SIO SISR, administration systèmes et réseaux, supervision et support informatique."><title>Adressage IPv4, DHCP et pare-feu · Arthur Maitrot</title><link rel="stylesheet" href="assets/theme.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header><div class="wrap"><a class="brand" href="index.html">Arthur Maitrot</a><nav aria-label="Navigation principale"><a href="index.html#competences">Compétences</a><a href="index.html#infrastructure">Infrastructure</a><a href="index.html#projets">Projets</a><a href="https://github.com/Arthur-maitrot">GitHub ↗</a></nav></div></header><main class="wrap" id="contenu"><article class="article"><p><a href="index.html#projets">← Tous les projets</a></p><p class="eyebrow">pfSense · IPv4 · DHCP</p><h1 id="rp4-adressage-ipv4-dhcp-et-pare-feu">RP4 — Adressage IPv4, DHCP
-et pare-feu</h1>
-<p><strong>Environnement :</strong> pfSense · IPv4 · DHCP</p>
-<h2 id="objectif">Objectif</h2>
-<p>Centraliser l’adressage et contrôler la circulation des paquets dans
-un LAN de formation.</p>
-<h2 id="réalisation">Réalisation</h2>
-<p>Création du réseau interne autour de pfSense, configuration IPv4
-statique puis DHCP. Vérification des baux clients et des options de
-passerelle et DNS. Ajout puis retrait d’une règle de blocage ICMP.</p>
-<h2 id="tests-et-résultats">Tests et résultats</h2>
-<p>Les baux sont visibles dans pfSense. Le ping Internet passe de 100 %
-de pertes à 0 % après retrait de la règle de blocage. La résolution des
-noms peut fonctionner même lorsque les réponses ICMP sont filtrées.</p>
-<section class="preuves" aria-labelledby="preuves"><h2 id="preuves">Preuves de réalisation</h2><p>Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.</p><figure class="proof"><h3>Avant la réouverture du flux ICMP</h3><p>J’ai effectué un ping de quatre paquets après application de la règle de blocage.</p><a href="assets/preuves/rp4/ping-bloque.webp" target="_blank" rel="noopener" aria-label="Avant la réouverture du flux ICMP : agrandir la capture"><img src="assets/preuves/rp4/ping-bloque.webp" alt="Avant la réouverture du flux ICMP" loading="lazy"></a><figcaption>Le bilan indique 0 réponse sur 4 et 100 % de pertes.</figcaption></figure><figure class="proof"><h3>Après modification du filtrage</h3><p>J’ai répété le même test après avoir rétabli l’autorisation.</p><a href="assets/preuves/rp4/ping-retabli.webp" target="_blank" rel="noopener" aria-label="Après modification du filtrage : agrandir la capture"><img src="assets/preuves/rp4/ping-retabli.webp" alt="Après modification du filtrage" loading="lazy"></a><figcaption>Les quatre paquets ont reçu une réponse (0 % de pertes). Cette comparaison démontre l’effet de la règle sur le test ICMP.</figcaption></figure></section><h2 id="compétences-mobilisées">Compétences mobilisées</h2>
-<p>Configurer l’adressage IPv4 et DHCP, tester les différentes couches
-de connectivité et expliquer une règle de pare-feu.</p>
-<div class="article-footer"><a href="index.html#projets">Retour aux projets</a><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/tree/main/RP4-IP-DHCP-Firewall">Fiche GitHub ↗</a></div></article></main><footer><div class="wrap">Arthur Maitrot · BTS SIO SISR · IPSSI · Réalisations de formation</div></footer></body></html>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio d’Arthur Maitrot, étudiant en BTS SIO SISR. Travaux pratiques en systèmes, réseaux, supervision et support."><title>RP4 — Adressage IPv4, DHCP et pare-feu · Arthur Maitrot</title><link rel="stylesheet" href="assets/theme.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a>
+<header><div class="wrap header-inner"><a class="brand" href="index.html">Arthur Maitrot</a><nav aria-label="Navigation principale"><a href="index.html#competences">Compétences</a><a href="index.html#infrastructure">Infrastructure</a><a href="index.html#projets">Réalisations</a><a href="https://github.com/Arthur-maitrot">GitHub ↗</a></nav></div></header>
+<main class="wrap article-wrap" id="contenu"><article class="article"><a class="back" href="index.html#projets">← Toutes mes réalisations</a><p class="rp-label">RP 04</p><h1>Adressage IPv4, DHCP et pare-feu</h1><p class="intro">Configurer un réseau interne et observer l’effet du filtrage sur la connectivité.</p><p class="tech">pfSense, IPv4, DHCP</p><p class="origin">Les captures ci-dessous viennent de mes propres manipulations en TP.</p>
+<section class="article-section" id="etape-1"><h2>Configuration du LAN</h2>
+<p>J’ai mis en place pfSense comme passerelle du réseau. Après des essais en adressage statique, j’ai activé DHCP pour distribuer automatiquement les adresses, la passerelle et le DNS, puis vérifié les baux dans l’interface.</p>
+</section>
+<section class="article-section" id="etape-2"><h2>Tester une règle de pare-feu</h2>
+<p>J’ai créé une règle de blocage ICMP sur le LAN. Pour constater son effet, j’ai envoyé quatre requêtes ping depuis Debian.</p>
+<figure><a href="assets/preuves/rp4/ping-bloque.webp" target="_blank" rel="noopener" aria-label="Agrandir : Ping bloqué par le filtrage ICMP"><img src="assets/preuves/rp4/ping-bloque.webp" alt="Ping bloqué par le filtrage ICMP" loading="lazy" decoding="async"></a><figcaption>Aucune réponse : 100 % de pertes. <a class="enlarge" href="assets/preuves/rp4/ping-bloque.webp" target="_blank" rel="noopener">Agrandir ↗</a></figcaption></figure>
+<p>J’ai ensuite retiré cette règle et laissé les autorisations du LAN s’appliquer normalement.</p>
+<figure><a href="assets/preuves/rp4/ping-retabli.webp" target="_blank" rel="noopener" aria-label="Agrandir : Ping rétabli après modification du pare-feu"><img src="assets/preuves/rp4/ping-retabli.webp" alt="Ping rétabli après modification du pare-feu" loading="lazy" decoding="async"></a><figcaption>Le même test donne quatre réponses et 0 % de pertes. <a class="enlarge" href="assets/preuves/rp4/ping-retabli.webp" target="_blank" rel="noopener">Agrandir ↗</a></figcaption></figure>
+</section>
+<section class="article-section" id="etape-3"><h2>Ce que j’en retiens</h2>
+<p>Un ping qui échoue ne signifie pas forcément qu’une machine est hors ligne : les règles peuvent filtrer ICMP indépendamment des autres protocoles.</p>
+</section>
+<div class="article-footer"><a href="index.html#projets">← Retour aux réalisations</a><a href="rp5.html">RP5 : Segmentation et filtrage réseau →</a><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/tree/main/RP4-IP-DHCP-Firewall">Fiche sur GitHub ↗</a></div></article></main><footer><div class="wrap footer-inner"><span>Arthur Maitrot · BTS SIO SISR à l’IPSSI</span><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/blob/main/docs/confidentialite.md">Confidentialité des captures</a></div></footer></body></html>

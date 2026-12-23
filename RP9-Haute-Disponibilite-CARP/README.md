@@ -1,75 +1,37 @@
-[← Tous les projets](../README.md)
+[← Tous les projets](../README.md) · [Voir la fiche sur le site](https://arthur-maitrot.github.io/portfolio-bts-sio/rp9.html)
 
-[Voir cette réalisation sur le portfolio en ligne](https://arthur-maitrot.github.io/portfolio-bts-sio/rp9.html)
+# RP9 — Haute disponibilité pfSense
 
-# RP9 — Haute disponibilité des pare-feu pfSense
+Maintenir la connectivité lors d’une panne simulée du pare-feu principal.
 
-## Objectif
+**Environnement :** pfSense, CARP, pfsync, XMLRPC
 
-Garantir la continuité des communications de la maquette lors d'une indisponibilité du pare-feu principal. Le test porte sur deux instances virtuelles de pfSense.
+Toutes les captures ci-dessous proviennent de mes propres manipulations en TP. Certaines informations sensibles sont masquées.
 
-## Architecture et réalisation
+## Deux pare-feu, un réseau redondant
 
-- Deux pare-feu, pare-feu principal et pare-feu secondaire, reliés au LAN, à la zone SERVEURS et à un réseau dédié SYNC.
-- Adresses propres à chaque nœud et passerelles virtuelles CARP pour les deux zones.
-- Synchronisation des états par pfsync et des règles par XMLRPC de pare-feu principal vers pare-feu secondaire.
-- Contrôle MASTER/BACKUP, puis test de bascule depuis Windows 11.
+J’ai relié deux pfSense au LAN, à la zone SERVEURS et à un réseau SYNC dédié. CARP fournit des passerelles virtuelles communes. J’ai configuré pfsync pour synchroniser les états de connexion et XMLRPC pour synchroniser les règles.
 
-```mermaid
-flowchart TD
-    W["WAN"] --> P1["pare-feu principal MASTER"]
-    W --> P2["pare-feu secondaire BACKUP"]
-    P1 <-->|"pfsync / XMLRPC"| P2
-    P1 --> V["Passerelles virtuelles CARP"]
-    P2 --> V
-    V --> L["LAN"]
-    V --> S["SERVEURS"]
-```
+## Vérifier les rôles CARP
 
-## Validation
+Avant de simuler une panne, j’ai vérifié les états des deux équipements.
 
-| Vérification | Résultat consigné |
-|---|---|
-| CARP avant panne | pare-feu principal MASTER, pare-feu secondaire BACKUP |
-| Synchronisation des règles | Règles présentes sur pare-feu secondaire après synchronisation |
-| Bascule | pare-feu secondaire devient MASTER |
-| Ping Internet pendant le test | 63 envoyés, 62 reçus, 1 perdu (environ 1,6 %) |
+![État CARP du premier pfSense](../docs/assets/preuves/rp9/carp-master.webp)
 
+*En fonctionnement normal, le pare-feu principal est MASTER pour les deux passerelles.*
 
+![État CARP du second pfSense](../docs/assets/preuves/rp9/carp-backup.webp)
 
+*Le second équipement est BACKUP pour les mêmes passerelles.*
 
-## Preuves de réalisation
+## Simuler une panne
 
-Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.
+Depuis Windows 11, j’ai lancé un ping continu vers Internet, puis arrêté le pare-feu principal. Le secondaire est devenu MASTER.
 
-### Pare-feu principal en fonctionnement normal
+![Bilan du ping pendant la bascule CARP](../docs/assets/preuves/rp9/bascule-ping.webp)
 
-J’ai contrôlé les états CARP du premier pfSense.
+*Sur 63 paquets envoyés, 62 ont été reçus et un seul a été perdu.*
 
-![Pare-feu principal en fonctionnement normal](../docs/assets/preuves/rp9/carp-master.webp)
+## Ce que j’en retiens
 
-*Les deux passerelles virtuelles apparaissent en MASTER.*
-
-### Pare-feu secondaire en veille
-
-J’ai effectué le même contrôle sur le second pfSense.
-
-![Pare-feu secondaire en veille](../docs/assets/preuves/rp9/carp-backup.webp)
-
-*Les deux passerelles sont en BACKUP : les rôles sont correctement différenciés.*
-
-### Mesure de continuité lors de la bascule
-
-Pendant la simulation de panne du pare-feu principal, j’ai laissé un ping s’exécuter.
-
-![Mesure de continuité lors de la bascule](../docs/assets/preuves/rp9/bascule-ping.webp)
-
-*Le bilan montre 62 réponses sur 63 paquets envoyés, soit un seul paquet perdu. Cela mesure la continuité observée pour ce scénario.*
-
-## Analyse
-
-CARP fournit une adresse virtuelle partagée et permet de transférer son rôle entre les deux équipements. pfsync réplique les états des connexions et XMLRPC simplifie la cohérence des règles. Le test démontre une reprise avec une perte brève ; il ne constitue pas un engagement de disponibilité en production.
-
-## Compétences mobilisées
-
-Concevoir un réseau redondant, configurer la synchronisation, mesurer une interruption et documenter un test de reprise.
+Le test m’a permis de comprendre la différence entre la redondance des passerelles et la synchronisation des connexions. Il montre une interruption brève dans ma maquette, pas une garantie de disponibilité en production.

@@ -1,35 +1,25 @@
-[← Tous les projets](../README.md)
-
-[Voir cette réalisation sur le portfolio en ligne](https://arthur-maitrot.github.io/portfolio-bts-sio/rp7.html)
+[← Tous les projets](../README.md) · [Voir la fiche sur le site](https://arthur-maitrot.github.io/portfolio-bts-sio/rp7.html)
 
 # RP7 — Publication HTTPS par NAT
 
-**Environnement :** pfSense · NAT · HTTPS
+Préparer l’accès au serveur web depuis l’extérieur du réseau de la maquette.
 
-## Objectif
+**Environnement :** pfSense, NAT, HTTPS
 
-Préparer l'accès à un site HTTPS depuis le côté WAN de la maquette.
+Toutes les captures ci-dessous proviennent de mes propres manipulations en TP. Certaines informations sensibles sont masquées.
 
-## Réalisation
+## Rediriger uniquement HTTPS
 
-Redirection de port TCP 443 sur pfSense vers le serveur Apache interne et règle WAN associée. Journalisation du flux afin de préparer le contrôle des accès. Les autres services doivent rester fermés.
+J’ai configuré une redirection de port sur l’interface WAN du pare-feu. Le trafic TCP 443 doit être dirigé vers Apache sans exposer SSH ou MariaDB.
 
-## Tests et résultats
+![Redirection NAT TCP 443 dans pfSense](../docs/assets/preuves/rp7/nat-https.webp)
 
-La configuration NAT et la règle WAN sont visibles. Le test de connexion depuis un autre poste WAN et la vérification des refus sur SSH/MariaDB restent à confirmer par une preuve ; la publication n'est pas considérée validée de bout en bout.
+*La règle associe le port HTTPS du WAN au port HTTPS du serveur interne. L’adresse de destination est masquée.*
 
-## Preuves de réalisation
+## Suivre les connexions
 
-Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.
+J’ai associé une règle WAN et activé la journalisation pour pouvoir vérifier les flux traités par le pare-feu.
 
-### Règle de publication HTTPS
+## Limite du test
 
-J’ai configuré dans pfSense une redirection de port sur l’interface WAN.
-
-![Règle de publication HTTPS](../docs/assets/preuves/rp7/nat-https.webp)
-
-*La ligne montre le port HTTPS 443 côté WAN et côté NAT. L’adresse du serveur est masquée. Cette capture démontre la configuration, pas la réussite d’un accès externe.*
-
-## Compétences mobilisées
-
-Comprendre la traduction de destination, limiter les services exposés et distinguer la configuration d'un test réussi.
+La configuration NAT et WAN est documentée. Dans les captures conservées, je n’ai pas de validation concluante de l’accès HTTPS depuis un autre poste WAN ni du refus de SSH et MariaDB depuis ce poste. Je ne présente donc pas la publication comme entièrement vérifiée.

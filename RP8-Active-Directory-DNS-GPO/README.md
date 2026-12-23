@@ -1,35 +1,29 @@
-[← Tous les projets](../README.md)
-
-[Voir cette réalisation sur le portfolio en ligne](https://arthur-maitrot.github.io/portfolio-bts-sio/rp8.html)
+[← Tous les projets](../README.md) · [Voir la fiche sur le site](https://arthur-maitrot.github.io/portfolio-bts-sio/rp8.html)
 
 # RP8 — Active Directory, DNS et GPO
 
-**Environnement :** AD DS · DNS · GPO · Windows 11
+Centraliser les utilisateurs, les postes et les stratégies dans un domaine Windows.
 
-## Objectif
+**Environnement :** Windows Server, AD DS, DNS, GPO, Windows 11
 
-Mettre en place une administration centralisée des postes et des utilisateurs.
+Toutes les captures ci-dessous proviennent de mes propres manipulations en TP. Certaines informations sensibles sont masquées.
 
-## Réalisation
+## Mettre en place le domaine
 
-Promotion de Windows Server en contrôleur de domaine AD DS, configuration DNS et distribution du DNS du domaine par DHCP. Jonction de Windows 11 au domaine ; création des unités d'organisation, comptes de test et stratégies de groupe. Configuration de la résolution du site interne et de son certificat.
+J’ai promu Windows Server en contrôleur de domaine AD DS, configuré DNS puis distribué le DNS du domaine par DHCP. J’ai ensuite joint mon poste Windows 11 Pro au domaine.
 
-## Tests et résultats
+## Organiser les comptes
 
-Le poste rejoint le domaine ; le nom du site se résout et TCP 443 répond. La stratégie Informatique est associée à un fond d'écran ; la restriction du Panneau de configuration Commercial est démontrée et gpresult affiche la GPO appliquée.
+J’ai créé plusieurs unités d’organisation pour séparer les services Informatique, Commercial et Direction. Les utilisateurs et groupes de test me permettent d’appliquer des règles différentes selon leur service.
 
-## Preuves de réalisation
+## Gérer les stratégies de groupe
 
-Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.
+J’ai configuré une GPO de fond d’écran pour Informatique et une restriction d’accès au Panneau de configuration pour Commercial. Après l’application des stratégies, j’ai vérifié leur présence avec gpresult et testé l’accès depuis le poste client.
 
-### Contrôle d’une restriction GPO
+![Refus d’accès au Panneau de configuration après application de la GPO](../docs/assets/preuves/rp8/restriction-gpo.webp)
 
-Sur le poste client, j’ai tenté l’accès au panneau de configuration après application de la stratégie de groupe.
+*La fenêtre « Restrictions » apparaît : l’utilisateur de test n’a plus accès au Panneau de configuration.*
 
-![Contrôle d’une restriction GPO](../docs/assets/preuves/rp8/restriction-gpo.webp)
+## DNS et site interne
 
-*La fenêtre « Restrictions » confirme que l’opération a été refusée. Elle illustre concrètement l’effet de la stratégie appliquée à l’utilisateur du TP.*
-
-## Compétences mobilisées
-
-Administrer un domaine, organiser les comptes, gérer le DNS et vérifier l'application d'une GPO côté utilisateur.
+J’ai également configuré un enregistrement DNS pour le site web du RP6. Le nom du site se résout, le port TCP 443 répond et j’ai accédé à la page en HTTPS par son nom.

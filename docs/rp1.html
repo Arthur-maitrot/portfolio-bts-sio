@@ -1,19 +1,19 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio d'Arthur Maitrot : BTS SIO SISR, administration systèmes et réseaux, supervision et support informatique."><title>Postes clients Windows et Ubuntu · Arthur Maitrot</title><link rel="stylesheet" href="assets/theme.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header><div class="wrap"><a class="brand" href="index.html">Arthur Maitrot</a><nav aria-label="Navigation principale"><a href="index.html#competences">Compétences</a><a href="index.html#infrastructure">Infrastructure</a><a href="index.html#projets">Projets</a><a href="https://github.com/Arthur-maitrot">GitHub ↗</a></nav></div></header><main class="wrap" id="contenu"><article class="article"><p><a href="index.html#projets">← Tous les projets</a></p><p class="eyebrow">VirtualBox · Windows 11 · Ubuntu · SSH</p><h1 id="rp1-postes-clients-windows-et-ubuntu">RP1 — Postes clients
-Windows et Ubuntu</h1>
-<p><strong>Environnement :</strong> VirtualBox · Windows 11 · Ubuntu ·
-SSH</p>
-<h2 id="objectif">Objectif</h2>
-<p>Préparer deux postes clients Windows et Linux pour les intégrer aux
-laboratoires suivants.</p>
-<h2 id="réalisation">Réalisation</h2>
-<p>Création des VM, installation des systèmes, configuration de l’accès
-réseau en mode pont. Installation du service OpenSSH sur Ubuntu.</p>
-<h2 id="tests-et-résultats">Tests et résultats</h2>
-<p>Les tests de connectivité et de résolution DNS réussissent. Le
-service SSH est actif côté Ubuntu. Les preuves existantes de la session
-distante sont contradictoires ; une authentification réussie reste à
-confirmer dans ce RP.</p>
-<section class="preuves" aria-labelledby="preuves"><h2 id="preuves">Preuves de réalisation</h2><p>Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.</p><figure class="proof"><h3>Contrôle du service OpenSSH</h3><p>Après l’installation, j’ai vérifié l’état du service avec systemctl.</p><a href="assets/preuves/rp1/ssh-actif.webp" target="_blank" rel="noopener" aria-label="Contrôle du service OpenSSH : agrandir la capture"><img src="assets/preuves/rp1/ssh-actif.webp" alt="Contrôle du service OpenSSH" loading="lazy"></a><figcaption>Le statut active (running) et enabled confirme que le service est démarré et configuré pour démarrer automatiquement.</figcaption></figure></section><h2 id="compétences-mobilisées">Compétences mobilisées</h2>
-<p>Comprendre les rôles client/serveur, tester la connectivité et
-distinguer un service actif d’une authentification réussie.</p>
-<div class="article-footer"><a href="index.html#projets">Retour aux projets</a><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/tree/main/RP1-Postes-Clients">Fiche GitHub ↗</a></div></article></main><footer><div class="wrap">Arthur Maitrot · BTS SIO SISR · IPSSI · Réalisations de formation</div></footer></body></html>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio d’Arthur Maitrot, étudiant en BTS SIO SISR. Travaux pratiques en systèmes, réseaux, supervision et support."><title>RP1 — Postes clients Windows et Ubuntu · Arthur Maitrot</title><link rel="stylesheet" href="assets/theme.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a>
+<header><div class="wrap header-inner"><a class="brand" href="index.html">Arthur Maitrot</a><nav aria-label="Navigation principale"><a href="index.html#competences">Compétences</a><a href="index.html#infrastructure">Infrastructure</a><a href="index.html#projets">Réalisations</a><a href="https://github.com/Arthur-maitrot">GitHub ↗</a></nav></div></header>
+<main class="wrap article-wrap" id="contenu"><article class="article"><a class="back" href="index.html#projets">← Toutes mes réalisations</a><p class="rp-label">RP 01</p><h1>Postes clients Windows et Ubuntu</h1><p class="intro">Installer deux postes de travail, vérifier leur réseau et préparer leur administration à distance.</p><p class="tech">VirtualBox, Windows 11, Ubuntu, SSH</p><p class="origin">Les captures ci-dessous viennent de mes propres manipulations en TP.</p>
+<section class="article-section" id="etape-1"><h2>Installation des postes</h2>
+<p>J’ai commencé par préparer deux machines virtuelles dans VirtualBox, l’une sous Windows 11 et l’autre sous Ubuntu. J’ai installé les systèmes et configuré les cartes réseau en mode pont pour pouvoir effectuer les premiers tests de communication.</p>
+</section>
+<section class="article-section" id="etape-2"><h2>Vérifier la connexion</h2>
+<p>Pour différencier une panne réseau d’un problème DNS, j’ai testé une adresse IP puis un nom de domaine. Le ping vers google.fr sous Windows reçoit quatre réponses : la résolution du nom et la communication ICMP fonctionnent.</p>
+</section>
+<section class="article-section" id="etape-3"><h2>Accès à distance sous Linux</h2>
+<p>J’ai installé OpenSSH sur Ubuntu et vérifié son état avec systemctl. Le service est démarré et activé au démarrage.</p>
+<figure><a href="assets/preuves/rp1/ssh-actif.webp" target="_blank" rel="noopener" aria-label="Agrandir : Statut du service OpenSSH"><img src="assets/preuves/rp1/ssh-actif.webp" alt="Statut du service OpenSSH" loading="lazy" decoding="async"></a><figcaption>Le service est active (running) et enabled. Cela confirme son fonctionnement côté serveur, mais pas à lui seul la réussite d’une authentification distante. <a class="enlarge" href="assets/preuves/rp1/ssh-actif.webp" target="_blank" rel="noopener">Agrandir ↗</a></figcaption></figure>
+</section>
+<section class="article-section" id="etape-4"><h2>Ce que j’en retiens</h2>
+<p>Ce premier RP m’a appris à tester le réseau avant de chercher un problème applicatif et à distinguer un service installé d’un service réellement accessible.</p>
+</section>
+<div class="article-footer"><a href="index.html#projets">← Retour aux réalisations</a><a href="rp2.html">RP2 : Virtualisation de deux serveurs →</a><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/tree/main/RP1-Postes-Clients">Fiche sur GitHub ↗</a></div></article></main><footer><div class="wrap footer-inner"><span>Arthur Maitrot · BTS SIO SISR à l’IPSSI</span><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/blob/main/docs/confidentialite.md">Confidentialité des captures</a></div></footer></body></html>

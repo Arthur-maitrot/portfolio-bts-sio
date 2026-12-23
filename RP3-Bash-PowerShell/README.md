@@ -1,43 +1,29 @@
-[← Tous les projets](../README.md)
-
-[Voir cette réalisation sur le portfolio en ligne](https://arthur-maitrot.github.io/portfolio-bts-sio/rp3.html)
+[← Tous les projets](../README.md) · [Voir la fiche sur le site](https://arthur-maitrot.github.io/portfolio-bts-sio/rp3.html)
 
 # RP3 — Administration Bash et PowerShell
 
-**Environnement :** Bash · PowerShell · Linux · Windows
+Manipuler les fichiers, lire les paramètres réseau et administrer les systèmes en ligne de commande.
 
-## Objectif
+**Environnement :** Bash, PowerShell, Linux, Windows
 
-Administrer les systèmes Windows et Linux par la ligne de commande.
+Toutes les captures ci-dessous proviennent de mes propres manipulations en TP. Certaines informations sensibles sont masquées.
 
-## Réalisation
+## Travailler avec les fichiers
 
-Comparaison des commandes Bash et PowerShell : ip a et ipconfig, pwd et Get-Location, cp et Copy-Item, mv et Move-Item. Lecture des tables de routage et manipulation de fichiers. Préparation de scripts Hello World.
+J’ai comparé les commandes Bash et PowerShell pour créer des dossiers, copier, déplacer ou supprimer des fichiers. Pour chaque opération, je contrôle le résultat dans le terminal.
 
-## Tests et résultats
+![Écriture et lecture de test.txt sous Bash](../docs/assets/preuves/rp3/bash.webp)
 
-Les fichiers copiés, renommés et déplacés sont vérifiés par des listes de répertoires. La passerelle NAT répond. L'exécution des scripts annexés reste à confirmer.
+*Après avoir écrit le texte avec echo, cat restitue « Bonjour Debian ».*
 
-## Preuves de réalisation
+![Création d’un dossier avec PowerShell](../docs/assets/preuves/rp3/powershell.webp)
 
-Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.
+*New-Item crée un répertoire test dans C:\Users.*
 
-### Écriture et lecture d’un fichier sous Bash
+## Diagnostic système et réseau
 
-J’ai écrit un message dans test.txt avec echo, puis lu le fichier avec cat.
+J’ai utilisé ip a, ipconfig, ip route et Get-NetRoute pour lire les paramètres réseau, puis testé la connexion à la passerelle NAT. J’ai également appris à consulter les processus en cours.
 
-![Écriture et lecture d’un fichier sous Bash](../docs/assets/preuves/rp3/bash.webp)
+## Mes premiers scripts
 
-*Le terminal restitue « Bonjour Debian », ce qui confirme que l’écriture et la lecture ont réussi.*
-
-### Création d’un répertoire avec PowerShell
-
-J’ai réalisé l’équivalent côté Windows en créant un répertoire avec New-Item.
-
-![Création d’un répertoire avec PowerShell](../docs/assets/preuves/rp3/powershell.webp)
-
-*La sortie indique le répertoire test dans C:\Users : l’opération a abouti.*
-
-## Compétences mobilisées
-
-Effectuer les opérations courantes d'administration, comprendre les chemins relatifs et vérifier le résultat de chaque commande.
+J’ai préparé de petits scripts Hello World en Bash et en PowerShell. Les comptes rendus illustrent la préparation des scripts, mais je n’y ai pas conservé de sortie d’exécution concluante.

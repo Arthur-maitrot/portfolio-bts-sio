@@ -1,85 +1,25 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio d'Arthur Maitrot : BTS SIO SISR, administration systèmes et réseaux, supervision et support informatique."><title>Supervision avec Zabbix · Arthur Maitrot</title><link rel="stylesheet" href="assets/theme.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header><div class="wrap"><a class="brand" href="index.html">Arthur Maitrot</a><nav aria-label="Navigation principale"><a href="index.html#competences">Compétences</a><a href="index.html#infrastructure">Infrastructure</a><a href="index.html#projets">Projets</a><a href="https://github.com/Arthur-maitrot">GitHub ↗</a></nav></div></header><main class="wrap" id="contenu"><article class="article"><p><a href="index.html#projets">← Tous les projets</a></p><p class="eyebrow">Zabbix · SNMP · Apache</p><h1 id="rp10-supervision-avec-zabbix">RP10 — Supervision avec
-Zabbix</h1>
-<h2 id="objectif">Objectif</h2>
-<p>Centraliser la surveillance des serveurs Windows/Linux et des
-pare-feu, puis vérifier la détection et la résolution automatique d’une
-panne du site interne.</p>
-<h2 id="réalisation">Réalisation</h2>
-<ol type="1">
-<li>Clonage d’une VM Debian pour créer le serveur de supervision, avec
-identité système et clés SSH propres.</li>
-<li>Installation de Zabbix, de son interface web et de MariaDB ;
-contrôle de l’état des services.</li>
-<li>Déploiement d’agents sur le serveur Debian Web et Windows Server.
-Collecte vérifiée dans Zabbix.</li>
-<li>Surveillance de pfSense par SNMP avec filtrage du flux UDP 161
-depuis le serveur de supervision.</li>
-<li>Scénario web exécuté toutes les 30 secondes et déclencheur
-d’indisponibilité de gravité élevée.</li>
-</ol>
-<table>
-<thead>
-<tr class="header">
-<th>Mode de surveillance</th>
-<th>Flux de la maquette</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Agent Zabbix passif</td>
-<td>TCP 10050</td>
-</tr>
-<tr class="even">
-<td>SNMP pfSense</td>
-<td>UDP 161 depuis la supervision</td>
-</tr>
-<tr class="odd">
-<td>Scénario web</td>
-<td>HTTP vers le serveur web</td>
-</tr>
-</tbody>
-</table>
-<h2 id="chronologie-du-test-de-panne">Chronologie du test de panne</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Heure relevée</th>
-<th>Événement</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>10:28:58</td>
-<td>Commande date, arrêt d’Apache, état inactive</td>
-</tr>
-<tr class="even">
-<td>10:29:31</td>
-<td>Alerte High : site Debian injoignable</td>
-</tr>
-<tr class="odd">
-<td>10:30:29</td>
-<td>Redémarrage d’Apache, état active</td>
-</tr>
-<tr class="even">
-<td>10:31:01</td>
-<td>Alerte automatiquement résolue</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><strong>33 secondes</strong> entre l’arrêt et l’alerte.</li>
-<li><strong>32 secondes</strong> entre le redémarrage et la
-résolution.</li>
-<li><strong>1 minute 30 secondes</strong> de durée de l’alerte.</li>
-</ul>
-<section class="preuves" aria-labelledby="preuves"><h2 id="preuves">Preuves de réalisation</h2><p>Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.</p><figure class="proof"><h3>Arrêt et redémarrage horodatés</h3><p>Dans le terminal Debian, j’ai relevé l’heure avec date juste avant chaque manipulation et contrôlé Apache avec systemctl is-active.</p><a href="assets/preuves/rp10/apache-chronologie.webp" target="_blank" rel="noopener" aria-label="Arrêt et redémarrage horodatés : agrandir la capture"><img src="assets/preuves/rp10/apache-chronologie.webp" alt="Arrêt et redémarrage horodatés" loading="lazy"></a><figcaption>À 10:28:58, Apache est arrêté (inactive). À 10:30:29, il est relancé (active). Ces deux heures constituent les références du chronométrage.</figcaption></figure><figure class="proof"><h3>Détection automatique de l’incident</h3><p>Pendant l’arrêt du service, j’ai consulté la liste des problèmes Zabbix.</p><a href="assets/preuves/rp10/alerte.webp" target="_blank" rel="noopener" aria-label="Détection automatique de l’incident : agrandir la capture"><img src="assets/preuves/rp10/alerte.webp" alt="Détection automatique de l’incident" loading="lazy"></a><figcaption>À 10:29:31, « Site web Debian injoignable » apparaît en High / PROBLEM, soit 33 secondes après l’arrêt.</figcaption></figure><figure class="proof"><h3>Retour automatique à la normale</h3><p>Après le redémarrage, j’ai vérifié que Zabbix clôturait l’alerte sans intervention manuelle.</p><a href="assets/preuves/rp10/resolution.webp" target="_blank" rel="noopener" aria-label="Retour automatique à la normale : agrandir la capture"><img src="assets/preuves/rp10/resolution.webp" alt="Retour automatique à la normale" loading="lazy"></a><figcaption>La ligne passe à RESOLVED à 10:31:01 ; la durée affichée est 1m 30s. La résolution est constatée 32 secondes après la relance.</figcaption></figure></section><h2 id="analyse">Analyse</h2>
-<p>La chronologie distingue l’instant d’arrêt du service et l’instant de
-détection par la supervision. Le document montre également la perte de
-communication SNMP lors de l’arrêt de pare-feu principal et le relais
-CARP de pare-feu secondaire. Les mesures correspondent à ce scénario de
-laboratoire.</p>
-<h2 id="compétences-mobilisées">Compétences mobilisées</h2>
-<p>Administrer un service Linux, configurer des agents, définir un
-scénario de surveillance, diagnostiquer et chronométrer une
-interruption, vérifier la résolution.</p>
-<div class="article-footer"><a href="index.html#projets">Retour aux projets</a><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/tree/main/RP10-Supervision-Zabbix">Fiche GitHub ↗</a></div></article></main><footer><div class="wrap">Arthur Maitrot · BTS SIO SISR · IPSSI · Réalisations de formation</div></footer></body></html>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio d’Arthur Maitrot, étudiant en BTS SIO SISR. Travaux pratiques en systèmes, réseaux, supervision et support."><title>RP10 — Supervision avec Zabbix · Arthur Maitrot</title><link rel="stylesheet" href="assets/theme.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a>
+<header><div class="wrap header-inner"><a class="brand" href="index.html">Arthur Maitrot</a><nav aria-label="Navigation principale"><a href="index.html#competences">Compétences</a><a href="index.html#infrastructure">Infrastructure</a><a href="index.html#projets">Réalisations</a><a href="https://github.com/Arthur-maitrot">GitHub ↗</a></nav></div></header>
+<main class="wrap article-wrap" id="contenu"><article class="article"><a class="back" href="index.html#projets">← Toutes mes réalisations</a><p class="rp-label">RP 10</p><h1>Supervision avec Zabbix</h1><p class="intro">Surveiller des équipements et mesurer la détection et la résolution d’une panne web.</p><p class="tech">Zabbix, SNMP, Apache, Debian, Windows Server</p><p class="origin">Les captures ci-dessous viennent de mes propres manipulations en TP.</p>
+<section class="article-section" id="etape-1"><h2>Installer et superviser les hôtes</h2>
+<p>J’ai cloné une VM Debian pour créer un serveur de supervision dédié, puis installé Zabbix et MariaDB. J’ai déployé des agents sur Debian Web et Windows Server et ajouté pfSense en SNMP, en limitant le flux UDP 161 à la supervision.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Surveillance</th><th scope="col">Flux utilisé</th></tr></thead><tbody><tr><td>Agent Zabbix passif</td><td>TCP 10050</td></tr><tr><td>SNMP pfSense</td><td>UDP 161</td></tr><tr><td>Scénario web</td><td>HTTP vers le serveur web</td></tr></tbody></table></div>
+</section>
+<section class="article-section" id="etape-2"><h2>Configurer le contrôle du site</h2>
+<p>J’ai ajouté un scénario web pour vérifier la disponibilité d’Apache toutes les 30 secondes et créé un déclencheur d’indisponibilité de gravité élevée.</p>
+</section>
+<section class="article-section" id="etape-3"><h2>Provoquer une panne et observer Zabbix</h2>
+<p>Le 10 décembre 2026, j’ai relevé l’heure avec date juste avant d’arrêter Apache, puis vérifié l’état du service. J’ai fait la même chose au redémarrage pour pouvoir chronométrer le test.</p>
+<figure><a href="assets/preuves/rp10/apache-chronologie.webp" target="_blank" rel="noopener" aria-label="Agrandir : Commandes date, arrêt, contrôle et redémarrage d’Apache"><img src="assets/preuves/rp10/apache-chronologie.webp" alt="Commandes date, arrêt, contrôle et redémarrage d’Apache" loading="lazy" decoding="async"></a><figcaption>Arrêt à 10:28:58 (inactive), redémarrage à 10:30:29 (active). <a class="enlarge" href="assets/preuves/rp10/apache-chronologie.webp" target="_blank" rel="noopener">Agrandir ↗</a></figcaption></figure>
+<p>Pendant la panne, j’ai consulté les problèmes dans Zabbix.</p>
+<figure><a href="assets/preuves/rp10/alerte.webp" target="_blank" rel="noopener" aria-label="Agrandir : Alerte High du site Debian injoignable"><img src="assets/preuves/rp10/alerte.webp" alt="Alerte High du site Debian injoignable" loading="lazy" decoding="async"></a><figcaption>L’alerte apparaît à 10:29:31, 33 secondes après l’arrêt. <a class="enlarge" href="assets/preuves/rp10/alerte.webp" target="_blank" rel="noopener">Agrandir ↗</a></figcaption></figure>
+<p>Après avoir redémarré Apache, j’ai attendu que la supervision constate le retour du service.</p>
+<figure><a href="assets/preuves/rp10/resolution.webp" target="_blank" rel="noopener" aria-label="Agrandir : Alerte Zabbix résolue automatiquement"><img src="assets/preuves/rp10/resolution.webp" alt="Alerte Zabbix résolue automatiquement" loading="lazy" decoding="async"></a><figcaption>À 10:31:01, l’alerte passe à RESOLVED sans clôture manuelle. <a class="enlarge" href="assets/preuves/rp10/resolution.webp" target="_blank" rel="noopener">Agrandir ↗</a></figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Étape</th><th scope="col">Heure</th></tr></thead><tbody><tr><td>Arrêt Apache</td><td>10:28:58</td></tr><tr><td>Alerte High</td><td>10:29:31</td></tr><tr><td>Relance Apache</td><td>10:30:29</td></tr><tr><td>Résolution</td><td>10:31:01</td></tr></tbody></table></div>
+</section>
+<section class="article-section" id="etape-4"><h2>Bilan</h2>
+<p>Dans ce test, Zabbix a détecté la panne en 33 secondes puis la reprise en 32 secondes. L’alerte est restée ouverte 1 minute et 30 secondes. J’ai aussi observé la perte de communication SNMP lors de l’arrêt du pare-feu principal et le relais CARP du secondaire.</p>
+</section>
+<div class="article-footer"><a href="index.html#projets">← Retour aux réalisations</a><a href="rp11.html">RP11 : Gestion de parc et assistance avec GLPI →</a><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/tree/main/RP10-Supervision-Zabbix">Fiche sur GitHub ↗</a></div></article></main><footer><div class="wrap footer-inner"><span>Arthur Maitrot · BTS SIO SISR à l’IPSSI</span><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/blob/main/docs/confidentialite.md">Confidentialité des captures</a></div></footer></body></html>

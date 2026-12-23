@@ -1,20 +1,17 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio d'Arthur Maitrot : BTS SIO SISR, administration systèmes et réseaux, supervision et support informatique."><title>Administration Bash et PowerShell · Arthur Maitrot</title><link rel="stylesheet" href="assets/theme.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header><div class="wrap"><a class="brand" href="index.html">Arthur Maitrot</a><nav aria-label="Navigation principale"><a href="index.html#competences">Compétences</a><a href="index.html#infrastructure">Infrastructure</a><a href="index.html#projets">Projets</a><a href="https://github.com/Arthur-maitrot">GitHub ↗</a></nav></div></header><main class="wrap" id="contenu"><article class="article"><p><a href="index.html#projets">← Tous les projets</a></p><p class="eyebrow">Bash · PowerShell · Linux · Windows</p><h1 id="rp3-administration-bash-et-powershell">RP3 — Administration Bash
-et PowerShell</h1>
-<p><strong>Environnement :</strong> Bash · PowerShell · Linux ·
-Windows</p>
-<h2 id="objectif">Objectif</h2>
-<p>Administrer les systèmes Windows et Linux par la ligne de
-commande.</p>
-<h2 id="réalisation">Réalisation</h2>
-<p>Comparaison des commandes Bash et PowerShell : ip a et ipconfig, pwd
-et Get-Location, cp et Copy-Item, mv et Move-Item. Lecture des tables de
-routage et manipulation de fichiers. Préparation de scripts Hello
-World.</p>
-<h2 id="tests-et-résultats">Tests et résultats</h2>
-<p>Les fichiers copiés, renommés et déplacés sont vérifiés par des
-listes de répertoires. La passerelle NAT répond. L’exécution des scripts
-annexés reste à confirmer.</p>
-<section class="preuves" aria-labelledby="preuves"><h2 id="preuves">Preuves de réalisation</h2><p>Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.</p><figure class="proof"><h3>Écriture et lecture d’un fichier sous Bash</h3><p>J’ai écrit un message dans test.txt avec echo, puis lu le fichier avec cat.</p><a href="assets/preuves/rp3/bash.webp" target="_blank" rel="noopener" aria-label="Écriture et lecture d’un fichier sous Bash : agrandir la capture"><img src="assets/preuves/rp3/bash.webp" alt="Écriture et lecture d’un fichier sous Bash" loading="lazy"></a><figcaption>Le terminal restitue « Bonjour Debian », ce qui confirme que l’écriture et la lecture ont réussi.</figcaption></figure><figure class="proof"><h3>Création d’un répertoire avec PowerShell</h3><p>J’ai réalisé l’équivalent côté Windows en créant un répertoire avec New-Item.</p><a href="assets/preuves/rp3/powershell.webp" target="_blank" rel="noopener" aria-label="Création d’un répertoire avec PowerShell : agrandir la capture"><img src="assets/preuves/rp3/powershell.webp" alt="Création d’un répertoire avec PowerShell" loading="lazy"></a><figcaption>La sortie indique le répertoire test dans C:\Users : l’opération a abouti.</figcaption></figure></section><h2 id="compétences-mobilisées">Compétences mobilisées</h2>
-<p>Effectuer les opérations courantes d’administration, comprendre les
-chemins relatifs et vérifier le résultat de chaque commande.</p>
-<div class="article-footer"><a href="index.html#projets">Retour aux projets</a><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/tree/main/RP3-Bash-PowerShell">Fiche GitHub ↗</a></div></article></main><footer><div class="wrap">Arthur Maitrot · BTS SIO SISR · IPSSI · Réalisations de formation</div></footer></body></html>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio d’Arthur Maitrot, étudiant en BTS SIO SISR. Travaux pratiques en systèmes, réseaux, supervision et support."><title>RP3 — Administration Bash et PowerShell · Arthur Maitrot</title><link rel="stylesheet" href="assets/theme.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a>
+<header><div class="wrap header-inner"><a class="brand" href="index.html">Arthur Maitrot</a><nav aria-label="Navigation principale"><a href="index.html#competences">Compétences</a><a href="index.html#infrastructure">Infrastructure</a><a href="index.html#projets">Réalisations</a><a href="https://github.com/Arthur-maitrot">GitHub ↗</a></nav></div></header>
+<main class="wrap article-wrap" id="contenu"><article class="article"><a class="back" href="index.html#projets">← Toutes mes réalisations</a><p class="rp-label">RP 03</p><h1>Administration Bash et PowerShell</h1><p class="intro">Manipuler les fichiers, lire les paramètres réseau et administrer les systèmes en ligne de commande.</p><p class="tech">Bash, PowerShell, Linux, Windows</p><p class="origin">Les captures ci-dessous viennent de mes propres manipulations en TP.</p>
+<section class="article-section" id="etape-1"><h2>Travailler avec les fichiers</h2>
+<p>J’ai comparé les commandes Bash et PowerShell pour créer des dossiers, copier, déplacer ou supprimer des fichiers. Pour chaque opération, je contrôle le résultat dans le terminal.</p>
+<figure><a href="assets/preuves/rp3/bash.webp" target="_blank" rel="noopener" aria-label="Agrandir : Écriture et lecture de test.txt sous Bash"><img src="assets/preuves/rp3/bash.webp" alt="Écriture et lecture de test.txt sous Bash" loading="lazy" decoding="async"></a><figcaption>Après avoir écrit le texte avec echo, cat restitue « Bonjour Debian ». <a class="enlarge" href="assets/preuves/rp3/bash.webp" target="_blank" rel="noopener">Agrandir ↗</a></figcaption></figure>
+<figure><a href="assets/preuves/rp3/powershell.webp" target="_blank" rel="noopener" aria-label="Agrandir : Création d’un dossier avec PowerShell"><img src="assets/preuves/rp3/powershell.webp" alt="Création d’un dossier avec PowerShell" loading="lazy" decoding="async"></a><figcaption>New-Item crée un répertoire test dans C:\Users. <a class="enlarge" href="assets/preuves/rp3/powershell.webp" target="_blank" rel="noopener">Agrandir ↗</a></figcaption></figure>
+</section>
+<section class="article-section" id="etape-2"><h2>Diagnostic système et réseau</h2>
+<p>J’ai utilisé ip a, ipconfig, ip route et Get-NetRoute pour lire les paramètres réseau, puis testé la connexion à la passerelle NAT. J’ai également appris à consulter les processus en cours.</p>
+</section>
+<section class="article-section" id="etape-3"><h2>Mes premiers scripts</h2>
+<p>J’ai préparé de petits scripts Hello World en Bash et en PowerShell. Les comptes rendus illustrent la préparation des scripts, mais je n’y ai pas conservé de sortie d’exécution concluante.</p>
+</section>
+<div class="article-footer"><a href="index.html#projets">← Retour aux réalisations</a><a href="rp4.html">RP4 : Adressage IPv4, DHCP et pare-feu →</a><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/tree/main/RP3-Bash-PowerShell">Fiche sur GitHub ↗</a></div></article></main><footer><div class="wrap footer-inner"><span>Arthur Maitrot · BTS SIO SISR à l’IPSSI</span><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/blob/main/docs/confidentialite.md">Confidentialité des captures</a></div></footer></body></html>

@@ -1,19 +1,17 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio d'Arthur Maitrot : BTS SIO SISR, administration systèmes et réseaux, supervision et support informatique."><title>Segmentation et filtrage réseau · Arthur Maitrot</title><link rel="stylesheet" href="assets/theme.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header><div class="wrap"><a class="brand" href="index.html">Arthur Maitrot</a><nav aria-label="Navigation principale"><a href="index.html#competences">Compétences</a><a href="index.html#infrastructure">Infrastructure</a><a href="index.html#projets">Projets</a><a href="https://github.com/Arthur-maitrot">GitHub ↗</a></nav></div></header><main class="wrap" id="contenu"><article class="article"><p><a href="index.html#projets">← Tous les projets</a></p><p class="eyebrow">pfSense · LAN · SERVEURS · SSH</p><h1 id="rp5-segmentation-et-filtrage-réseau">RP5 — Segmentation et
-filtrage réseau</h1>
-<p><strong>Environnement :</strong> pfSense · LAN · SERVEURS · SSH</p>
-<h2 id="objectif">Objectif</h2>
-<p>Isoler les serveurs et contrôler les communications entre les
-zones.</p>
-<h2 id="réalisation">Réalisation</h2>
-<p>Création du segment SERVEURS distinct du LAN. Déplacement du serveur
-Debian et configuration d’une matrice de flux. Autorisations ICMP et SSH
-ciblées, blocage du trafic SERVEURS vers LAN et journalisation. Test de
-l’ordre des règles.</p>
-<h2 id="tests-et-résultats">Tests et résultats</h2>
-<p>La session SSH depuis le LAN réussit après segmentation. Le ping
-depuis SERVEURS vers LAN échoue. SSH expire lorsque la règle de blocage
-précède l’autorisation ciblée.</p>
-<section class="preuves" aria-labelledby="preuves"><h2 id="preuves">Preuves de réalisation</h2><p>Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.</p><figure class="proof"><h3>Test de segmentation depuis le serveur</h3><p>Depuis Debian, j’ai essayé de joindre un poste du LAN avec ICMP après mise en place du filtrage.</p><a href="assets/preuves/rp5/isolation.webp" target="_blank" rel="noopener" aria-label="Test de segmentation depuis le serveur : agrandir la capture"><img src="assets/preuves/rp5/isolation.webp" alt="Test de segmentation depuis le serveur" loading="lazy"></a><figcaption>Aucun des quatre paquets n’a reçu de réponse. Ce test documente le blocage de ce flux précis, sans prétendre prouver à lui seul l’isolation de tous les protocoles.</figcaption></figure></section><h2 id="compétences-mobilisées">Compétences mobilisées</h2>
-<p>Construire une matrice de flux, appliquer le principe de moindre
-privilège et interpréter l’ordre d’évaluation des règles.</p>
-<div class="article-footer"><a href="index.html#projets">Retour aux projets</a><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/tree/main/RP5-Segmentation-Filtrage">Fiche GitHub ↗</a></div></article></main><footer><div class="wrap">Arthur Maitrot · BTS SIO SISR · IPSSI · Réalisations de formation</div></footer></body></html>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio d’Arthur Maitrot, étudiant en BTS SIO SISR. Travaux pratiques en systèmes, réseaux, supervision et support."><title>RP5 — Segmentation et filtrage réseau · Arthur Maitrot</title><link rel="stylesheet" href="assets/theme.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a>
+<header><div class="wrap header-inner"><a class="brand" href="index.html">Arthur Maitrot</a><nav aria-label="Navigation principale"><a href="index.html#competences">Compétences</a><a href="index.html#infrastructure">Infrastructure</a><a href="index.html#projets">Réalisations</a><a href="https://github.com/Arthur-maitrot">GitHub ↗</a></nav></div></header>
+<main class="wrap article-wrap" id="contenu"><article class="article"><a class="back" href="index.html#projets">← Toutes mes réalisations</a><p class="rp-label">RP 05</p><h1>Segmentation et filtrage réseau</h1><p class="intro">Séparer les postes des serveurs et limiter les communications entre les zones.</p><p class="tech">pfSense, LAN, SERVEURS, SSH</p><p class="origin">Les captures ci-dessous viennent de mes propres manipulations en TP.</p>
+<section class="article-section" id="etape-1"><h2>Séparer le LAN et les serveurs</h2>
+<p>J’ai créé un réseau SERVEURS distinct du LAN, déplacé le serveur Debian et défini quels flux devaient être autorisés entre les deux zones. Dans ce laboratoire, l’accès SSH depuis le LAN doit être possible, mais les serveurs ne doivent pas initier leurs connexions vers les postes du LAN.</p>
+</section>
+<section class="article-section" id="etape-2"><h2>Contrôler le filtrage</h2>
+<p>Depuis Debian, j’ai tenté de joindre un poste du LAN.</p>
+<figure><a href="assets/preuves/rp5/isolation.webp" target="_blank" rel="noopener" aria-label="Agrandir : Test ICMP depuis le réseau serveur vers le LAN"><img src="assets/preuves/rp5/isolation.webp" alt="Test ICMP depuis le réseau serveur vers le LAN" loading="lazy" decoding="async"></a><figcaption>Les quatre requêtes restent sans réponse : ce flux ICMP est bien bloqué. <a class="enlarge" href="assets/preuves/rp5/isolation.webp" target="_blank" rel="noopener">Agrandir ↗</a></figcaption></figure>
+<p>J’ai également testé SSH depuis le LAN. La connexion réussit avec l’autorisation ciblée, mais expire lorsque la règle de blocage est placée avant elle.</p>
+</section>
+<section class="article-section" id="etape-3"><h2>Ce que j’en retiens</h2>
+<p>L’ordre des règles compte autant que leur contenu. J’ai appris à construire une matrice de flux et à tester séparément chaque protocole, sans déduire d’un seul ping que tous les accès sont bloqués.</p>
+</section>
+<div class="article-footer"><a href="index.html#projets">← Retour aux réalisations</a><a href="rp6.html">RP6 : Services web et HTTPS →</a><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/tree/main/RP5-Segmentation-Filtrage">Fiche sur GitHub ↗</a></div></article></main><footer><div class="wrap footer-inner"><span>Arthur Maitrot · BTS SIO SISR à l’IPSSI</span><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/blob/main/docs/confidentialite.md">Confidentialité des captures</a></div></footer></body></html>

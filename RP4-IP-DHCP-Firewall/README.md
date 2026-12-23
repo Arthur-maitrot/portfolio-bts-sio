@@ -1,43 +1,31 @@
-[← Tous les projets](../README.md)
-
-[Voir cette réalisation sur le portfolio en ligne](https://arthur-maitrot.github.io/portfolio-bts-sio/rp4.html)
+[← Tous les projets](../README.md) · [Voir la fiche sur le site](https://arthur-maitrot.github.io/portfolio-bts-sio/rp4.html)
 
 # RP4 — Adressage IPv4, DHCP et pare-feu
 
-**Environnement :** pfSense · IPv4 · DHCP
+Configurer un réseau interne et observer l’effet du filtrage sur la connectivité.
 
-## Objectif
+**Environnement :** pfSense, IPv4, DHCP
 
-Centraliser l'adressage et contrôler la circulation des paquets dans un LAN de formation.
+Toutes les captures ci-dessous proviennent de mes propres manipulations en TP. Certaines informations sensibles sont masquées.
 
-## Réalisation
+## Configuration du LAN
 
-Création du réseau interne autour de pfSense, configuration IPv4 statique puis DHCP. Vérification des baux clients et des options de passerelle et DNS. Ajout puis retrait d'une règle de blocage ICMP.
+J’ai mis en place pfSense comme passerelle du réseau. Après des essais en adressage statique, j’ai activé DHCP pour distribuer automatiquement les adresses, la passerelle et le DNS, puis vérifié les baux dans l’interface.
 
-## Tests et résultats
+## Tester une règle de pare-feu
 
-Les baux sont visibles dans pfSense. Le ping Internet passe de 100 % de pertes à 0 % après retrait de la règle de blocage. La résolution des noms peut fonctionner même lorsque les réponses ICMP sont filtrées.
+J’ai créé une règle de blocage ICMP sur le LAN. Pour constater son effet, j’ai envoyé quatre requêtes ping depuis Debian.
 
-## Preuves de réalisation
+![Ping bloqué par le filtrage ICMP](../docs/assets/preuves/rp4/ping-bloque.webp)
 
-Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.
+*Aucune réponse : 100 % de pertes.*
 
-### Avant la réouverture du flux ICMP
+J’ai ensuite retiré cette règle et laissé les autorisations du LAN s’appliquer normalement.
 
-J’ai effectué un ping de quatre paquets après application de la règle de blocage.
+![Ping rétabli après modification du pare-feu](../docs/assets/preuves/rp4/ping-retabli.webp)
 
-![Avant la réouverture du flux ICMP](../docs/assets/preuves/rp4/ping-bloque.webp)
+*Le même test donne quatre réponses et 0 % de pertes.*
 
-*Le bilan indique 0 réponse sur 4 et 100 % de pertes.*
+## Ce que j’en retiens
 
-### Après modification du filtrage
-
-J’ai répété le même test après avoir rétabli l’autorisation.
-
-![Après modification du filtrage](../docs/assets/preuves/rp4/ping-retabli.webp)
-
-*Les quatre paquets ont reçu une réponse (0 % de pertes). Cette comparaison démontre l’effet de la règle sur le test ICMP.*
-
-## Compétences mobilisées
-
-Configurer l'adressage IPv4 et DHCP, tester les différentes couches de connectivité et expliquer une règle de pare-feu.
+Un ping qui échoue ne signifie pas forcément qu’une machine est hors ligne : les règles peuvent filtrer ICMP indépendamment des autres protocoles.

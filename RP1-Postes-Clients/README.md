@@ -1,35 +1,29 @@
-[← Tous les projets](../README.md)
-
-[Voir cette réalisation sur le portfolio en ligne](https://arthur-maitrot.github.io/portfolio-bts-sio/rp1.html)
+[← Tous les projets](../README.md) · [Voir la fiche sur le site](https://arthur-maitrot.github.io/portfolio-bts-sio/rp1.html)
 
 # RP1 — Postes clients Windows et Ubuntu
 
-**Environnement :** VirtualBox · Windows 11 · Ubuntu · SSH
+Installer deux postes de travail, vérifier leur réseau et préparer leur administration à distance.
 
-## Objectif
+**Environnement :** VirtualBox, Windows 11, Ubuntu, SSH
 
-Préparer deux postes clients Windows et Linux pour les intégrer aux laboratoires suivants.
+Toutes les captures ci-dessous proviennent de mes propres manipulations en TP. Certaines informations sensibles sont masquées.
 
-## Réalisation
+## Installation des postes
 
-Création des VM, installation des systèmes, configuration de l'accès réseau en mode pont. Installation du service OpenSSH sur Ubuntu.
+J’ai commencé par préparer deux machines virtuelles dans VirtualBox, l’une sous Windows 11 et l’autre sous Ubuntu. J’ai installé les systèmes et configuré les cartes réseau en mode pont pour pouvoir effectuer les premiers tests de communication.
 
-## Tests et résultats
+## Vérifier la connexion
 
-Les tests de connectivité et de résolution DNS réussissent. Le service SSH est actif côté Ubuntu. Les preuves existantes de la session distante sont contradictoires ; une authentification réussie reste à confirmer dans ce RP.
+Pour différencier une panne réseau d’un problème DNS, j’ai testé une adresse IP puis un nom de domaine. Le ping vers google.fr sous Windows reçoit quatre réponses : la résolution du nom et la communication ICMP fonctionnent.
 
-## Preuves de réalisation
+## Accès à distance sous Linux
 
-Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.
+J’ai installé OpenSSH sur Ubuntu et vérifié son état avec systemctl. Le service est démarré et activé au démarrage.
 
-### Contrôle du service OpenSSH
+![Statut du service OpenSSH](../docs/assets/preuves/rp1/ssh-actif.webp)
 
-Après l’installation, j’ai vérifié l’état du service avec systemctl.
+*Le service est active (running) et enabled. Cela confirme son fonctionnement côté serveur, mais pas à lui seul la réussite d’une authentification distante.*
 
-![Contrôle du service OpenSSH](../docs/assets/preuves/rp1/ssh-actif.webp)
+## Ce que j’en retiens
 
-*Le statut active (running) et enabled confirme que le service est démarré et configuré pour démarrer automatiquement.*
-
-## Compétences mobilisées
-
-Comprendre les rôles client/serveur, tester la connectivité et distinguer un service actif d'une authentification réussie.
+Ce premier RP m’a appris à tester le réseau avant de chercher un problème applicatif et à distinguer un service installé d’un service réellement accessible.

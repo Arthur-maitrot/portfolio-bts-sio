@@ -1,35 +1,27 @@
-[← Tous les projets](../README.md)
-
-[Voir cette réalisation sur le portfolio en ligne](https://arthur-maitrot.github.io/portfolio-bts-sio/rp5.html)
+[← Tous les projets](../README.md) · [Voir la fiche sur le site](https://arthur-maitrot.github.io/portfolio-bts-sio/rp5.html)
 
 # RP5 — Segmentation et filtrage réseau
 
-**Environnement :** pfSense · LAN · SERVEURS · SSH
+Séparer les postes des serveurs et limiter les communications entre les zones.
 
-## Objectif
+**Environnement :** pfSense, LAN, SERVEURS, SSH
 
-Isoler les serveurs et contrôler les communications entre les zones.
+Toutes les captures ci-dessous proviennent de mes propres manipulations en TP. Certaines informations sensibles sont masquées.
 
-## Réalisation
+## Séparer le LAN et les serveurs
 
-Création du segment SERVEURS distinct du LAN. Déplacement du serveur Debian et configuration d'une matrice de flux. Autorisations ICMP et SSH ciblées, blocage du trafic SERVEURS vers LAN et journalisation. Test de l'ordre des règles.
+J’ai créé un réseau SERVEURS distinct du LAN, déplacé le serveur Debian et défini quels flux devaient être autorisés entre les deux zones. Dans ce laboratoire, l’accès SSH depuis le LAN doit être possible, mais les serveurs ne doivent pas initier leurs connexions vers les postes du LAN.
 
-## Tests et résultats
+## Contrôler le filtrage
 
-La session SSH depuis le LAN réussit après segmentation. Le ping depuis SERVEURS vers LAN échoue. SSH expire lorsque la règle de blocage précède l'autorisation ciblée.
+Depuis Debian, j’ai tenté de joindre un poste du LAN.
 
-## Preuves de réalisation
+![Test ICMP depuis le réseau serveur vers le LAN](../docs/assets/preuves/rp5/isolation.webp)
 
-Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.
+*Les quatre requêtes restent sans réponse : ce flux ICMP est bien bloqué.*
 
-### Test de segmentation depuis le serveur
+J’ai également testé SSH depuis le LAN. La connexion réussit avec l’autorisation ciblée, mais expire lorsque la règle de blocage est placée avant elle.
 
-Depuis Debian, j’ai essayé de joindre un poste du LAN avec ICMP après mise en place du filtrage.
+## Ce que j’en retiens
 
-![Test de segmentation depuis le serveur](../docs/assets/preuves/rp5/isolation.webp)
-
-*Aucun des quatre paquets n’a reçu de réponse. Ce test documente le blocage de ce flux précis, sans prétendre prouver à lui seul l’isolation de tous les protocoles.*
-
-## Compétences mobilisées
-
-Construire une matrice de flux, appliquer le principe de moindre privilège et interpréter l'ordre d'évaluation des règles.
+L’ordre des règles compte autant que leur contenu. J’ai appris à construire une matrice de flux et à tester séparément chaque protocole, sans déduire d’un seul ping que tous les accès sont bloqués.

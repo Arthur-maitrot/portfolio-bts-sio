@@ -8,7 +8,7 @@ Je recherche un stage en administration systèmes et réseaux, avec du support i
 
 ## Parcours des laboratoires
 
-| RP | Projet | Résultat ou preuve |
+| RP | Projet | Résultat du TP |
 |---|---|---|
 | 01 | [Postes clients Windows et Ubuntu](RP1-Postes-Clients/README.md) | Connectivité et état du service vérifiés |
 | 02 | [Virtualisation de deux serveurs](RP2-Virtualisation/README.md) | Serveurs déployés et utilisés dans les RP suivants |
@@ -43,13 +43,13 @@ Le réseau évolue progressivement du RP1 au RP11. Les rôles des services et le
 
 ## Accéder au portfolio
 
-**[Ouvrir le portfolio en ligne](https://arthur-maitrot.github.io/portfolio-bts-sio/)** : présentation des compétences, infrastructure interactive et 11 fiches avec preuves de réalisation.
+**[Ouvrir le portfolio en ligne](https://arthur-maitrot.github.io/portfolio-bts-sio/)** : présentation des compétences, infrastructure interactive et 11 fiches illustrées par mes captures.
 
 Le dossier `docs/` contient uniquement les fichiers sources utilisés par GitHub Pages. Pour consulter le site rendu, utiliser le lien ci-dessus plutôt que d’ouvrir les fichiers HTML dans GitHub. 
 
 ## Méthode et confidentialité
 
-Les résultats sont issus des comptes rendus de TP. Les fiches proposent une sélection de captures originales recadrées ; les données sensibles sont masquées. Les documents complets et les informations de configuration restent privés. Les limites de validation sont indiquées en contexte. Voir [la politique de sélection des preuves](docs/confidentialite.md).
+Toutes les captures du portfolio proviennent de mes propres manipulations, réalisées pendant mes travaux pratiques. Elles sont intégrées aux étapes et aux résultats qu’elles illustrent. Certaines informations sensibles sont masquées ou les captures recadrées. Les documents complets et les informations de configuration restent privés. Les limites de validation sont indiquées en contexte. Voir [les précautions de confidentialité](docs/confidentialite.md).
 
 ## Formation
 

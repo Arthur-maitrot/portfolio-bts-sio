@@ -1,21 +1,19 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio d'Arthur Maitrot : BTS SIO SISR, administration systèmes et réseaux, supervision et support informatique."><title>Active Directory, DNS et GPO · Arthur Maitrot</title><link rel="stylesheet" href="assets/theme.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header><div class="wrap"><a class="brand" href="index.html">Arthur Maitrot</a><nav aria-label="Navigation principale"><a href="index.html#competences">Compétences</a><a href="index.html#infrastructure">Infrastructure</a><a href="index.html#projets">Projets</a><a href="https://github.com/Arthur-maitrot">GitHub ↗</a></nav></div></header><main class="wrap" id="contenu"><article class="article"><p><a href="index.html#projets">← Tous les projets</a></p><p class="eyebrow">AD DS · DNS · GPO · Windows 11</p><h1 id="rp8-active-directory-dns-et-gpo">RP8 — Active Directory, DNS et
-GPO</h1>
-<p><strong>Environnement :</strong> AD DS · DNS · GPO · Windows 11</p>
-<h2 id="objectif">Objectif</h2>
-<p>Mettre en place une administration centralisée des postes et des
-utilisateurs.</p>
-<h2 id="réalisation">Réalisation</h2>
-<p>Promotion de Windows Server en contrôleur de domaine AD DS,
-configuration DNS et distribution du DNS du domaine par DHCP. Jonction
-de Windows 11 au domaine ; création des unités d’organisation, comptes
-de test et stratégies de groupe. Configuration de la résolution du site
-interne et de son certificat.</p>
-<h2 id="tests-et-résultats">Tests et résultats</h2>
-<p>Le poste rejoint le domaine ; le nom du site se résout et TCP 443
-répond. La stratégie Informatique est associée à un fond d’écran ; la
-restriction du Panneau de configuration Commercial est démontrée et
-gpresult affiche la GPO appliquée.</p>
-<section class="preuves" aria-labelledby="preuves"><h2 id="preuves">Preuves de réalisation</h2><p>Captures originales extraites de mon compte rendu de TP, recadrées et masquées si nécessaire pour protéger les informations sensibles.</p><figure class="proof"><h3>Contrôle d’une restriction GPO</h3><p>Sur le poste client, j’ai tenté l’accès au panneau de configuration après application de la stratégie de groupe.</p><a href="assets/preuves/rp8/restriction-gpo.webp" target="_blank" rel="noopener" aria-label="Contrôle d’une restriction GPO : agrandir la capture"><img src="assets/preuves/rp8/restriction-gpo.webp" alt="Contrôle d’une restriction GPO" loading="lazy"></a><figcaption>La fenêtre « Restrictions » confirme que l’opération a été refusée. Elle illustre concrètement l’effet de la stratégie appliquée à l’utilisateur du TP.</figcaption></figure></section><h2 id="compétences-mobilisées">Compétences mobilisées</h2>
-<p>Administrer un domaine, organiser les comptes, gérer le DNS et
-vérifier l’application d’une GPO côté utilisateur.</p>
-<div class="article-footer"><a href="index.html#projets">Retour aux projets</a><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/tree/main/RP8-Active-Directory-DNS-GPO">Fiche GitHub ↗</a></div></article></main><footer><div class="wrap">Arthur Maitrot · BTS SIO SISR · IPSSI · Réalisations de formation</div></footer></body></html>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfolio d’Arthur Maitrot, étudiant en BTS SIO SISR. Travaux pratiques en systèmes, réseaux, supervision et support."><title>RP8 — Active Directory, DNS et GPO · Arthur Maitrot</title><link rel="stylesheet" href="assets/theme.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a>
+<header><div class="wrap header-inner"><a class="brand" href="index.html">Arthur Maitrot</a><nav aria-label="Navigation principale"><a href="index.html#competences">Compétences</a><a href="index.html#infrastructure">Infrastructure</a><a href="index.html#projets">Réalisations</a><a href="https://github.com/Arthur-maitrot">GitHub ↗</a></nav></div></header>
+<main class="wrap article-wrap" id="contenu"><article class="article"><a class="back" href="index.html#projets">← Toutes mes réalisations</a><p class="rp-label">RP 08</p><h1>Active Directory, DNS et GPO</h1><p class="intro">Centraliser les utilisateurs, les postes et les stratégies dans un domaine Windows.</p><p class="tech">Windows Server, AD DS, DNS, GPO, Windows 11</p><p class="origin">Les captures ci-dessous viennent de mes propres manipulations en TP.</p>
+<section class="article-section" id="etape-1"><h2>Mettre en place le domaine</h2>
+<p>J’ai promu Windows Server en contrôleur de domaine AD DS, configuré DNS puis distribué le DNS du domaine par DHCP. J’ai ensuite joint mon poste Windows 11 Pro au domaine.</p>
+</section>
+<section class="article-section" id="etape-2"><h2>Organiser les comptes</h2>
+<p>J’ai créé plusieurs unités d’organisation pour séparer les services Informatique, Commercial et Direction. Les utilisateurs et groupes de test me permettent d’appliquer des règles différentes selon leur service.</p>
+</section>
+<section class="article-section" id="etape-3"><h2>Gérer les stratégies de groupe</h2>
+<p>J’ai configuré une GPO de fond d’écran pour Informatique et une restriction d’accès au Panneau de configuration pour Commercial. Après l’application des stratégies, j’ai vérifié leur présence avec gpresult et testé l’accès depuis le poste client.</p>
+<figure><a href="assets/preuves/rp8/restriction-gpo.webp" target="_blank" rel="noopener" aria-label="Agrandir : Refus d’accès au Panneau de configuration après application de la GPO"><img src="assets/preuves/rp8/restriction-gpo.webp" alt="Refus d’accès au Panneau de configuration après application de la GPO" loading="lazy" decoding="async"></a><figcaption>La fenêtre « Restrictions » apparaît : l’utilisateur de test n’a plus accès au Panneau de configuration. <a class="enlarge" href="assets/preuves/rp8/restriction-gpo.webp" target="_blank" rel="noopener">Agrandir ↗</a></figcaption></figure>
+</section>
+<section class="article-section" id="etape-4"><h2>DNS et site interne</h2>
+<p>J’ai également configuré un enregistrement DNS pour le site web du RP6. Le nom du site se résout, le port TCP 443 répond et j’ai accédé à la page en HTTPS par son nom.</p>
+</section>
+<div class="article-footer"><a href="index.html#projets">← Retour aux réalisations</a><a href="rp9.html">RP9 : Haute disponibilité pfSense →</a><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/tree/main/RP8-Active-Directory-DNS-GPO">Fiche sur GitHub ↗</a></div></article></main><footer><div class="wrap footer-inner"><span>Arthur Maitrot · BTS SIO SISR à l’IPSSI</span><a href="https://github.com/Arthur-maitrot/portfolio-bts-sio/blob/main/docs/confidentialite.md">Confidentialité des captures</a></div></footer></body></html>
